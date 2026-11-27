@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Druhý script</title>
+</head>
+<body>
+    <p id="vystup"></p>
+
+    <script>
+        let cislo1 = Number(prompt("Zadej poloměr: "));
+        let cislo2 = cislo1 * cislo1;
+        let ludolfovo_cislo = 3.14159;
+
+        let obsah = cislo2 * ludolfovo_cislo;
+
+        document.getElementById("vystup").innerHTML
+            = "Obsah kruhu je: " + obsah;
+    </script>
+    
+</body>
+</html>
