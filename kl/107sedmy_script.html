@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sesty script</title>
+    <title>Sedmy script</title>
 </head>
 <body>
     <p id="vystup"></p>
@@ -13,23 +13,19 @@
         let cislo2 = Number(prompt("Zadej druhé číslo: "));
      
 
-        let vysstup = cislo1 - cislo2;
+        let vystup = cislo1 - cislo2;
 
         if (vystup > 0) {
             document.getElementById("vystup").innerHTML
-            = "Hodnota: " cislo1 " + " cislo2 " je kladná";
+            = "Hodnota: " + cislo1 + " + " + cislo2 + " je kladná";
         }
             else if (vystup < 0) {
             document.getElementById("vystup").innerHTML
-            = "Hodnota: " cislo1 " + " cislo2 " je záporná";
+            = "Hodnota: " + cislo1 + " + " + cislo2 + " je záporná";}
 
             else if (vystup == 0) {
             document.getElementById("vystup").innerHTML
-            = "Hodnota: " cislo1 " + " cislo2 " je nula";
-
-            else (vystup != 0 && vystup == 0 && vystup < 0 && vystup > 0 ) {
-            document.getElementById("vystup").innerHTML
-            = "Hodnota: " cislo1 " + " cislo2 " je kladná";
+            = "Hodnota: " + cislo1 + " + " + cislo2 + " je nula";}
     </script>
     
 </body>
