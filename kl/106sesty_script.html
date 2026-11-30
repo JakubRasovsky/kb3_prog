@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesty script</title>
+</head>
+<body>
+    <p id="vystup"></p>
+
+    <script>
+        let cislo1 = Number(prompt("Zadej věk: "));
+        let cislo2 = 18;
+
+        let odchod = cislo2 - cislo1;
+
+        if (cislo1 >= cislo2) {
+            document.getElementById("vystup").innerHTML
+            = "Jsi dospělý";
+        }
+
+            else if (cislo1 <= cislo2) {document.getElementById("vystup").innerHTML
+            = "Nejsi dospělý";}
+    </script>
+    
+</body>
+</html>
