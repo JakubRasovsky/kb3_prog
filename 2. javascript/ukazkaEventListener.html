@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventListener</title>
+</head>
+<body>
+    <p>Zadej celé číslo:</p>
+    <input type="number" id="cislo">
+    <button id="odeslat">Odeslat!</button>
+
+    <script>
+        function sude() {
+            let cislo = document
+                .getElementById("cislo").value;
+            if (cislo % 2 == 0) {
+                document.write("Číslo je sudé");
+            } else {
+                document.write("Číslo je liché");
+            }
+        }
+
+        document.getElementById("odeslat")
+            .addEventListener("click", sude)
+    </script>
+</body>
+</html>
