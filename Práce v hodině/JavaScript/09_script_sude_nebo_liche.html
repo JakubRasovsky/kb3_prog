@@ -9,10 +9,13 @@
     <h1 id="vysledek"></h1>
 
     <script>
-        let cislo = Number(prompt("Zadej celé číslo: "));
+        // vstup si nejdřív nechám jako text, abych poznal prázdné políčko
+        let vstup = prompt("Zadej celé číslo: ");
+        let cislo = Number(vstup);
 
-        // nejdřív kontrola vstupu: musí to být celé číslo a nesmí být prázdné
-        if (!Number.isInteger(cislo) || cislo == "") {
+        // kontrola vstupu: nesmí být prázdný a musí to být celé číslo
+        // (pozor: Number("") je 0, proto prázdnost kontrolujeme na textu, ne na čísle)
+        if (vstup == "" || vstup == null || !Number.isInteger(cislo)) {
             document.getElementById("vysledek").innerHTML
                 = "Vstup je neplatný";
         } else if (cislo % 2 == 0) {
