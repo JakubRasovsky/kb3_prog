@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19 – Funkce</title>
+</head>
+<body>
+
+    <p id="pozdrav"></p>
+    <p id="prevod"></p>
+    <p id="cifry"></p>
+
+    <script>
+        // ===== Funkce, které VRACÍ hodnotu (return) =====
+        function tretiMocnina(x) {
+            return x * x * x;
+        }
+
+        function soucet(a, b) {
+            return a + b;
+        }
+
+        // převod sekund na minuty
+        function prevodNaMinuty(sekundy) {
+            return sekundy / 60;
+        }
+
+        // ciferný součet: 1234 -> 1 + 2 + 3 + 4 = 10
+        function cifernySoucet(cislo) {
+            let suma = 0;
+            while (cislo > 0) {
+                suma += cislo % 10;              // poslední cifra (zbytek po dělení 10)
+                cislo = (cislo - cislo % 10) / 10; // poslední cifru "uřízneme"
+            }
+            return suma;
+        }
+
+        // ===== Funkce, která nic nevrací, jen něco VYPÍŠE =====
+        function pozdrav(jmeno) {
+            document.getElementById("pozdrav").innerHTML
+                = "Ahoj " + jmeno + "!";
+        }
+
+
+        // ===== Volání funkcí =====
+        // funkce se provede až ve chvíli, kdy ji zavoláme
+        pozdrav("světe");
+
+        document.write(tretiMocnina(3) + "<br>");
+        document.write(tretiMocnina(5) + "<br>");
+        document.write(tretiMocnina(7) + "<br>");
+        document.write(soucet(5, 12) + "<br>");
+
+        // výsledek funkce si můžu uložit do proměnné
+        let vysledek = soucet(tretiMocnina(2), 10);   // 8 + 10
+        document.write(vysledek + "<br>");
+
+        let sekundy = Number(prompt("Zadej počet sekund:"));
+        document.getElementById("prevod").innerHTML
+            = sekundy + " s = " + prevodNaMinuty(sekundy) + " min";
+
+        let cislo = Number(prompt("Zadej kladné celé číslo:"));
+        document.getElementById("cifry").innerHTML
+            = "Ciferný součet čísla " + cislo + " je " + cifernySoucet(cislo);
+    </script>
+
+</body>
+</html>

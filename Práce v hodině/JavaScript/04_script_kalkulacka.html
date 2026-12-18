@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 – Kalkulačka</title>
+    <style>
+        p {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <p id="soucet"></p>
+    <p id="rozdil"></p>
+    <p id="nasobek"></p>
+    <p id="podil"></p>
+
+    <script>
+        // prompt() vrací text, proto ho převedeme na číslo pomocí Number()
+        let cislo1 = Number(prompt("Zadej první číslo: "));
+        let cislo2 = Number(prompt("Zadej druhé číslo: "));
+
+        // výpočet dáváme do závorky, jinak by se čísla jen "slepila" jako text
+        document.getElementById("soucet").innerHTML
+            = "Součet: " + (cislo1 + cislo2);
+
+        document.getElementById("rozdil").innerHTML
+            = "Rozdíl: " + (cislo1 - cislo2);
+
+        document.getElementById("nasobek").innerHTML
+            = "Násobek: " + (cislo1 * cislo2);
+
+        document.getElementById("podil").innerHTML
+            = "Podíl: " + (cislo1 / cislo2);
+    </script>
+</body>
+</html>

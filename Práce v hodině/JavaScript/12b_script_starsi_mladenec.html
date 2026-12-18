@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12b – Starší mládenec</title>
+</head>
+<body>
+
+    <p id="vysledek"></p>
+
+    <script>
+        let vek = Number(prompt("Zadej svůj věk:"));
+        let pohlavi = prompt("Zadej pohlaví [muz / zena]:");
+        let stav = prompt("Zadej stav [svobodny / zenaty]:");
+
+        // && = A ZÁROVEŇ, musí platit všechny tři podmínky najednou
+        if (vek > 18 && pohlavi == "muz" && stav == "svobodny") {
+            document.getElementById("vysledek").innerHTML
+                = "Jsi starší mládenec";
+        } else {
+            document.getElementById("vysledek").innerHTML
+                = "Nejsi starší mládenec";
+        }
+    </script>
+</body>
+</html>

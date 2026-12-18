@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21 – Cookie clicker</title>
+    <style>
+        #susenka {
+            font-size: 100px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cookie clicker</h1>
+    <p id="susenka" onclick="klikni()">🍪</p>
+    <p id="pocet">Sušenky: 0</p>
+    <p id="zprava"></p>
+    <button onclick="reset()">Reset</button>
+
+    <script>
+        // proměnná MUSÍ být mimo funkci, jinak by se při každém kliknutí vynulovala
+        let susenky = 0;
+
+        function klikni() {
+            susenky++;
+            vykresli();
+        }
+
+        function reset() {
+            susenky = 0;
+            vykresli();
+        }
+
+        function vykresli() {
+            document.getElementById("pocet").innerHTML
+                = "Sušenky: " + susenky;
+
+            // každých 10 sušenek pochvala
+            if (susenky > 0 && susenky % 10 == 0) {
+                document.getElementById("zprava").innerHTML
+                    = "Super, už máš " + susenky + " sušenek! 🎉";
+            } else {
+                document.getElementById("zprava").innerHTML = "";
+            }
+        }
+    </script>
+
+</body>
+</html>

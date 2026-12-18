@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 – Kolik dnů má měsíc</title>
+</head>
+<body>
+
+    <p id="vysledek"></p>
+
+    <script>
+        let mesic = Number(prompt("Zadej měsíc (1-12):"));
+
+        // || = NEBO, stačí aby platila jedna z podmínek
+        if (mesic == 1 || mesic == 3 || mesic == 5 || mesic == 7 || mesic == 8 || mesic == 10 || mesic == 12) {
+            document.getElementById("vysledek").innerHTML
+                = "Měsíc má 31 dnů";
+        } else if (mesic == 4 || mesic == 6 || mesic == 9 || mesic == 11) {
+            document.getElementById("vysledek").innerHTML
+                = "Měsíc má 30 dnů";
+        } else if (mesic == 2) {
+            document.getElementById("vysledek").innerHTML
+                = "Měsíc má 28 dnů (v přestupném roce 29)";
+        } else {
+            document.getElementById("vysledek").innerHTML
+                = "Takový měsíc neexistuje";
+        }
+    </script>
+</body>
+</html>

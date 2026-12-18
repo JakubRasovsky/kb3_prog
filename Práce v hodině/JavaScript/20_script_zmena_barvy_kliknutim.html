@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 – Změna barvy kliknutím</title>
+</head>
+<body>
+
+    <p id="pozdrav">Ahoj světe!</p>
+
+    <!-- onclick = událost: při kliknutí se zavolá funkce zmenBarvu() -->
+    <p onclick="zmenBarvu()">Klikni na mě!</p>
+
+    <script>
+        function zmenBarvu() {
+            let text = document.getElementById("pozdrav");
+
+            // přepínač: když je červený, udělej ho černý, jinak červený
+            if (text.style.color == "red") {
+                text.style.color = "black";
+            } else {
+                text.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>

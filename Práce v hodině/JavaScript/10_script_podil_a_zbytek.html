@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 – Podíl a zbytek po dělení</title>
+</head>
+<body>
+    <p id="podil"></p>
+    <p id="delitelnost"></p>
+
+    <script>
+        let delenec = Number(prompt("Zadej první číslo (dělenec): "));
+        let delitel = Number(prompt("Zadej druhé číslo (dělitel): "));
+
+        if (delitel == 0) {
+            // nulou dělit nejde
+            document.getElementById("podil").innerHTML
+                = "Nulou dělit nelze!";
+        } else {
+            let zbytek = delenec % delitel;
+            // když od dělence odečtu zbytek, vyjde celé číslo
+            let celyPodil = (delenec - zbytek) / delitel;
+
+            document.getElementById("podil").innerHTML
+                = delenec + " : " + delitel + " = " + celyPodil + " (zbytek " + zbytek + ")";
+
+            if (zbytek == 0) {
+                document.getElementById("delitelnost").innerHTML
+                    = "Číslo " + delenec + " je dělitelné číslem " + delitel;
+            } else {
+                document.getElementById("delitelnost").innerHTML
+                    = "Číslo " + delenec + " není dělitelné číslem " + delitel;
+            }
+        }
+    </script>
+
+</body>
+</html>

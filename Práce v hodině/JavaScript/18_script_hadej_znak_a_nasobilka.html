@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18 – Hádej znak a násobilka</title>
+</head>
+<body>
+    <!-- 1. část: while - hádej znak (opakuje se, dokud uživatel neuhodne)
+         2. část: while + for - násobilka (while ohlídá vstup, for vypíše 10 řádků) -->
+
+    <h1>Hádej znak</h1>
+    <p id="uspech"></p>
+
+    <h1>Násobilka</h1>
+    <div id="nasobilka"></div>
+
+    <script>
+        // ===== 1. část: WHILE =====
+        // nevíme předem, kolikrát bude uživatel hádat -> while
+        let znak = prompt("Tvým úkolem je uhodnout znak.\n\nCo tipuješ?");
+        let pokusy = 1;
+
+        while (znak != "A") {
+            znak = prompt("Špatně! Zkus to znovu.\n\nCo tipuješ?");
+            pokusy++;
+        }
+
+        document.getElementById("uspech").innerHTML
+            = "Uhodnuto 😎 na " + pokusy + ". pokus";
+
+
+        // ===== 2. část: WHILE + FOR =====
+        let cislo = Number(prompt("Zadej číslo pro násobilku [1-10]:"));
+
+        // while: opakuj, dokud je vstup neplatný
+        while (!Number.isInteger(cislo) || cislo < 1 || cislo > 10) {
+            cislo = Number(prompt("Neplatné číslo! Zadej číslo [1-10]:"));
+        }
+
+        // for: víme přesně, kolikrát se má opakovat (10x) -> for
+        for (let i = 1; i <= 10; i++) {
+            document.getElementById("nasobilka").innerHTML
+                += "<p>" + cislo + " × " + i + " = " + (cislo * i) + "</p>";
+        }
+    </script>
+</body>
+</html>

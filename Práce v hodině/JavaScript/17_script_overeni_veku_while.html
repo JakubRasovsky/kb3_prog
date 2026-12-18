@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17 – Ověření platného věku</title>
+</head>
+<body>
+    <!-- Zadání: Požádej uživatele o zadání platného věku (0-120). Pokud zadá něco mimo rozsah,
+         zeptej se znovu, dokud uživatel nezadá správný vstup. Vypiš poté, kolik je uživateli let. -->
+
+    <p id="vystup"></p>
+
+    <script>
+        let vek = Number(prompt("Zadej svůj věk [0-120]:"));
+
+        // while se opakuje, DOKUD je podmínka pravdivá = dokud je vstup špatně
+        // !Number.isInteger zachytí i text nebo desetinné číslo
+        while (!Number.isInteger(vek) || vek < 0 || vek > 120) {
+            vek = Number(prompt("Neplatný věk! Zadej věk znovu [0-120]:"));
+        }
+
+        document.getElementById("vystup").innerHTML
+            = "Je ti " + vek + " let";
+    </script>
+</body>
+</html>

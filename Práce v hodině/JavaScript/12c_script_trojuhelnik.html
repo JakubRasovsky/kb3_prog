@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12c – Lze sestrojit trojúhelník?</title>
+</head>
+<body>
+
+    <p id="strany"></p>
+    <p id="vysledek"></p>
+
+    <script>
+        let a = Number(prompt("Zadej 1. stranu:"));
+        let b = Number(prompt("Zadej 2. stranu:"));
+        let c = Number(prompt("Zadej 3. stranu:"));
+
+        document.getElementById("strany").innerHTML
+            = "Strany: a = " + a + ", b = " + b + ", c = " + c;
+
+        // trojúhelníková nerovnost: součet každých dvou stran musí být větší než třetí strana
+        if (a + b > c && b + c > a && a + c > b) {
+            document.getElementById("vysledek").innerHTML
+                = "Trojúhelník lze sestrojit";
+        } else {
+            document.getElementById("vysledek").innerHTML
+                = "Trojúhelník nelze sestrojit";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09 – Sudé nebo liché</title>
+</head>
+<body>
+    <h1 id="vysledek"></h1>
+
+    <script>
+        let cislo = Number(prompt("Zadej celé číslo: "));
+
+        // nejdřív kontrola vstupu: musí to být celé číslo a nesmí být prázdné
+        if (!Number.isInteger(cislo) || cislo == "") {
+            document.getElementById("vysledek").innerHTML
+                = "Vstup je neplatný";
+        } else if (cislo % 2 == 0) {
+            // % vrací zbytek po dělení, sudé číslo má zbytek po dělení 2 nula
+            document.getElementById("vysledek").innerHTML
+                = "Číslo " + cislo + " je sudé";
+        } else {
+            document.getElementById("vysledek").innerHTML
+                = "Číslo " + cislo + " je liché";
+        }
+    </script>
+
+</body>
+</html>

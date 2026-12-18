@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06 – Jsi dospělý?</title>
+</head>
+<body>
+    <p id="vystup"></p>
+
+    <script>
+        let vek = Number(prompt("Zadej věk: "));
+        let dospelost = 18;
+
+        // 18 a víc = dospělý, všechno ostatní = nedospělý (stačí else)
+        if (vek >= dospelost) {
+            document.getElementById("vystup").innerHTML
+                = "Jsi dospělý";
+        } else {
+            document.getElementById("vystup").innerHTML
+                = "Nejsi dospělý, do dospělosti ti zbývá " + (dospelost - vek) + " let";
+        }
+    </script>
+
+</body>
+</html>
