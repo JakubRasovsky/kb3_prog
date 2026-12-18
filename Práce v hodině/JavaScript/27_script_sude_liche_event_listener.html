@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>27 – Sudé nebo liché přes addEventListener</title>
+</head>
+<body>
+    <p>Zadej celé číslo:</p>
+    <input type="number" id="cislo">
+    <button id="odeslat">Odeslat!</button>
+    <p id="vysledek"></p>
+
+    <script>
+        function sude() {
+            // místo prompt() bereme hodnotu z políčka input (.value)
+            let cislo = Number(document.getElementById("cislo").value);
+
+            if (cislo % 2 == 0) {
+                document.getElementById("vysledek").innerHTML
+                    = "Číslo " + cislo + " je sudé";
+            } else {
+                document.getElementById("vysledek").innerHTML
+                    = "Číslo " + cislo + " je liché";
+            }
+        }
+
+        // místo onclick v HTML připojíme událost tady v JavaScriptu
+        // pozor: píše se jen sude, bez závorek (funkci nevoláme, jen ji předáváme)
+        document.getElementById("odeslat")
+            .addEventListener("click", sude);
+    </script>
+</body>
+</html>

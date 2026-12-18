@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>25 – Recenze: hvězdičky 0 až 5</title>
+</head>
+<body>
+    <p id="vystup">Recenze: </p>
+    <button onclick="odeberHvezdu()">-</button>
+    <button onclick="pridejHvezdu()">+</button>
+
+    <script>
+        // globální proměnná, pamatuje si počet hvězd mezi kliknutími
+        let hvezdicky = 0;
+
+        function odeberHvezdu() {
+            hvezdicky--;
+            if (hvezdicky < 0) {
+                hvezdicky = 0;   // míň než 0 nejde
+            }
+            vykresli();
+        }
+
+        function pridejHvezdu() {
+            hvezdicky++;
+            if (hvezdicky > 5) {
+                hvezdicky = 5;   // víc než 5 nejde
+            }
+            vykresli();
+        }
+
+        // for cyklus poskládá tolik hvězd, kolik je v proměnné
+        function vykresli() {
+            let vystup = "Recenze: ";
+            for (let i = 0; i < hvezdicky; i++) {
+                vystup += "⭐";
+            }
+            document.getElementById("vystup").innerHTML
+                = vystup;
+        }
+    </script>
+</body>
+</html>

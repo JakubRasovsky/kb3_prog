@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 – RGB: změna barvy bloku tlačítky</title>
+</head>
+<body>
+    <div id="block" style="width:300px;height:300px;border:1px solid black">
+    </div>
+
+    <!-- jedna funkce, různé parametry = různé barvy -->
+    <button onclick="zmenBarvu('red')">R</button>
+    <button onclick="zmenBarvu('green')">G</button>
+    <button onclick="zmenBarvu('blue')">B</button>
+
+    <script>
+        function zmenBarvu(barva) {
+            document.getElementById("block").style.backgroundColor
+                = barva;
+        }
+    </script>
+</body>
+</html>

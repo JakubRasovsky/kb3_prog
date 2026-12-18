@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>26 – Replikace: tlačítko vytváří další tlačítka</title>
+</head>
+<body>
+    <div id="obsah">
+        <button onclick="vytvorTlacitko()">Zmáčkni mě!</button>
+    </div>
+
+    <script>
+        function vytvorTlacitko() {
+            // += přidá nové tlačítko k tomu, co už v divu je (= by ho přepsalo)
+            // uvnitř uvozovek "" používám apostrofy '', aby se nepomíchaly
+            document.getElementById("obsah").innerHTML
+                += "<button onclick='vytvorTlacitko()'>Zmáčkni mě!</button>";
+        }
+    </script>
+</body>
+</html>

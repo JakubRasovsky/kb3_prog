@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>23 – Easter egg (skrytý text po kliknutí)</title>
+</head>
+<body>
+    <p onclick="kliknutiTajna()">
+        Klikni na mě!
+    </p>
+    <p id="tajna"></p>
+
+    <script>
+        function kliknutiTajna() {
+            // prvek si uložím do proměnné, ať nemusím pořád psát getElementById
+            let vystup = document.getElementById("tajna");
+
+            vystup.innerHTML = "Easter egg 🥚🥚";
+
+            // přes .style můžu měnit CSS přímo z JavaScriptu
+            vystup.style.color = "purple";
+            vystup.style.fontWeight = "bold";
+        }
+    </script>
+</body>
+</html>

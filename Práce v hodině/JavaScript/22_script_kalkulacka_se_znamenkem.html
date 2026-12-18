@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>22 – Kalkulačka se znaménkem</title>
+</head>
+<body>
+    <p id="vysledek"></p>
+
+    <script>
+        let cislo1 = Number(prompt("Zadej první číslo:"));
+        let znamenko = prompt("Zadej znaménko (+, -, *, /):");
+        let cislo2 = Number(prompt("Zadej druhé číslo:"));
+
+        let vysledek;
+
+        // podle znaménka vybereme, jaký výpočet se provede
+        if (znamenko == "+") {
+            vysledek = cislo1 + cislo2;
+        } else if (znamenko == "-") {
+            vysledek = cislo1 - cislo2;
+        } else if (znamenko == "*") {
+            vysledek = cislo1 * cislo2;
+        } else if (znamenko == "/" && cislo2 != 0) {
+            vysledek = cislo1 / cislo2;
+        }
+
+        // když se žádná podmínka nesplnila, vysledek zůstal prázdný (undefined)
+        if (vysledek == undefined) {
+            document.getElementById("vysledek").innerHTML
+                = "Neplatné znaménko nebo dělení nulou";
+        } else {
+            document.getElementById("vysledek").innerHTML
+                = cislo1 + " " + znamenko + " " + cislo2 + " = " + vysledek;
+        }
+    </script>
+</body>
+</html>
